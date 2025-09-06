@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html ng-app="taskManagerApp">
+
+<head>
+    <meta charset="utf-8">
+    <title>AngularJS Task Manager</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        input.form-control {
+            border-radius: 20px;
+        }
+
+        .btn {
+            border-radius: 20px;
+        }
+
+        .list-group-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .list-group-item:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .text-decoration-line-through {
+            text-decoration: line-through;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body ng-controller="TaskController as taskCtrl">
+    <div class="container mt-5">
+        <h2>🌈 Colorful Task Manager</h2>
+
+        <form ng-submit="taskCtrl.addTask()" class="form-inline mb-3 justify-content-center">
+            <input type="text" ng-model="taskCtrl.newTask" placeholder="Enter new task" required class="form-control mr-2">
+            <button type="submit" class="btn btn-success">Add Task</button>
+        </form>
+
+        <ul class="list-group">
+            <li class="list-group-item" ng-repeat="task in taskCtrl.tasks track by $index">
+                <input type="checkbox" ng-model="task.completed">  
+                <span ng-class="{'text-muted': task.completed, 'text-decoration-line-through': task.completed}">
+                    {{ task.name }}
+                </span>
+
+                <button class="btn btn-sm btn-warning float-right ml-2" ng-click="taskCtrl.editTask($index)">Edit</button>
+                <button class="btn btn-sm btn-danger float-right" ng-click="taskCtrl.deleteTask($index)">Delete</button>
+            </li>
+        </ul>
+
+        <div class="mt-3" ng-if="taskCtrl.editingIndex !== null">
+            <h5>Edit Task</h5>
+            <form ng-submit="taskCtrl.updateTask()" class="form-inline">
+                <input type="text" ng-model="taskCtrl.editTaskName" required class="form-control mr-2">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <button type="button" class="btn btn-secondary" ng-click="taskCtrl.cancelEdit()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
